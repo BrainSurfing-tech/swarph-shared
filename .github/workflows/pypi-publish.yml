@@ -59,9 +59,14 @@ jobs:
           path: dist/
           if-no-files-found: error
 
+  # Card #588: the whole suite at the tagged commit; publish waits for it.
+  tests:
+    name: Tests
+    uses: ./.github/workflows/tests.yml
+
   publish:
     name: Publish to PyPI
-    needs: build
+    needs: [build, tests]
     runs-on: ubuntu-latest
     environment:
       name: pypi
